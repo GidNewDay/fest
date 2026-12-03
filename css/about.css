@@ -1,0 +1,166 @@
+/* =========================================================
+   Секция «01 / Больше, чем тренировки»
+   Mobile-first: база от 375px, расширение через min-width
+   ========================================================= */
+
+.about {
+  /* Отступы из Figma: mobile 56 / 32, desktop 88 / 48 */
+  --about-gap: 2rem;
+
+  position: relative;
+  overflow: hidden;
+  /* ветвь не должна вызывать горизонтальный скролл */
+  padding-block: clamp(3.5rem, 2.79rem + 3vw, 5.5rem);
+  /* 56px → 88px на 1440 */
+}
+
+/* ---------- Верхняя часть ---------- */
+.about__top {
+  display: grid;
+  gap: var(--about-gap);
+}
+
+.about__content {
+  display: grid;
+  gap: 2rem;
+}
+
+.about__title {
+  text-wrap: balance;
+}
+
+.about__text {
+  max-width: 47rem;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-muted-dark);
+}
+
+/* ---------- Фото + декор ---------- */
+.about__media {
+  position: relative;
+  isolation: isolate;
+  /* декор (z-index: -1) остаётся внутри и уходит под фото */
+}
+
+.about__img {
+  width: 100%;
+  aspect-ratio: 7 / 6;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+/* Ветвь выглядывает из-за верхнего правого угла фото */
+.about__decor {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: -8rem;
+  inset-inline-end: calc(var(--container-pad) * -6);
+  width: 18rem;
+  height: auto;
+  color: var(--color-cream-600);
+  pointer-events: none;
+}
+
+/* Нижний фрагмент ветви: выглядывает из-за правого нижнего угла фото (mobile/tablet) */
+.about__decor--bottom {
+  inset-block-start: auto;
+  inset-block-end: -1.5rem;
+  width: 4.75rem;
+}
+
+/* ---------- Статистика ---------- */
+.about__stats {
+  display: grid;
+  gap: 1.5rem;
+  margin-block-start: var(--about-gap);
+  padding-block-start: var(--about-gap);
+  border-block-start: 1px solid var(--color-cream-600);
+}
+
+.about__stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.about__stat-value {
+  font-family: var(--font-heading);
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-gold);
+}
+
+.about__stat-label {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--text-muted-dark);
+}
+
+/* =========================================================
+   ≥ 768px — планшет
+   ========================================================= */
+@media (min-width: 768px) {
+  .about__text {
+    font-size: 1.0625rem;
+  }
+
+  .about__img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .about__decor {
+    inset-block-start: -6rem;
+    width: 20rem;
+  }
+
+  .about__decor--bottom {
+    inset-block-start: auto;
+    width: 6rem;
+  }
+
+  .about__stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--grid-gap);
+  }
+}
+
+/* =========================================================
+   ≥ 1024px — десктоп: две колонки
+   ========================================================= */
+@media (min-width: 1024px) {
+  .about {
+    --about-gap: 3rem;
+  }
+
+  .about__top {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(2rem, 0.5rem + 3.5vw, 4rem);
+    row-gap: var(--about-gap);
+  }
+
+  /* надзаголовок на всю ширину над обеими колонками */
+  .about__top>.section-label {
+    grid-column: 1 / -1;
+  }
+
+  .about__text {
+    font-size: 21px;
+  }
+
+  .about__img {
+    aspect-ratio: 15 / 14;
+  }
+
+  .about__decor {
+    inset-block-start: -11rem;
+    inset-inline-end: calc(var(--container-pad) * -1);
+    width: 350px;
+  }
+
+  .about__decor--bottom {
+    display: none;
+  }
+}

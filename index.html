@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/about.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -22,7 +23,6 @@
   <header class="header" id="top">
     <div class="header__inner container">
       <a class="logo header__logo" href="#top" aria-label="Рязань. Стихия спорта — на главную">
-        <!-- Заглушка герба: заменить на SVG из Figma -->
         <img src="images/logo.svg" alt="logo" class="logo__icon">
         <span class="logo__text">Рязань<br>Стихия спорта</span>
       </a>
@@ -90,6 +90,45 @@
         </ul>
       </div>
     </div>
+
+    <section class="section section--light about" id="about" aria-labelledby="about-title">
+      <div class="about__inner container">
+        <div class="about__top">
+          <p class="section-label"><span class="section-label__num">01</span> / Больше, чем тренировки</p>
+
+          <div class="about__content">
+            <h2 class="section__title about__title" id="about-title">Большой спорт становится ближе</h2>
+            <p class="about__text">
+              Три дня тренировок с&nbsp;олимпийскими чемпионами, встреч с&nbsp;известными артистами России
+и&nbsp;лекций от&nbsp;заслуженных тренеров и&nbsp;мастеров спорта международного класса.
+Спорт, творчество и&nbsp;новые знакомства&nbsp;&mdash; в&nbsp;одном фестивале.
+            </p>
+          </div>
+
+          <div class="about__media">     
+            <img src="images/vetka.svg" alt="" class="about__decor">
+            <img class="about__img" src="images/about-synchro.jpg" width="900" height="840"
+                 alt="Две синхронистки с поднятой рукой в бассейне" loading="lazy">
+          </div>
+        </div>
+
+        <ul class="about__stats" data-counters role="list">
+          <li class="about__stat-item">
+            <span class="about__stat-value" data-counter="600" data-counter-suffix="+">600+</span>
+            <span class="about__stat-label">спортсменов</span>
+          </li>
+          <li class="about__stat-item">
+            <span class="about__stat-value" data-counter="15">15</span>
+            <span class="about__stat-label">регионов России</span>
+          </li>
+          <li class="about__stat-item">
+            <span class="about__stat-value" data-counter="4">4</span>
+            <span class="about__stat-label">спортивных направления</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
   </main>
 
   <button class="scroll-top" type="button" aria-label="Наверх">
@@ -101,5 +140,4 @@
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
->
 </html>

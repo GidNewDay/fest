@@ -56,10 +56,7 @@ a {
   text-decoration: none;
 }
 
-ul[role="list"],
-ol[role="list"],
-ul[class],
-ol[class] {
+:where(ul[role="list"], ol[role="list"], ul[class], ol[class]) {
   padding: 0;
   list-style: none;
 }

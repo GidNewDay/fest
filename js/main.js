@@ -2,6 +2,7 @@
  * Точка входа. Каждый модуль экспортирует init-функции.
  */
 import { initBurger, initScrollTop } from './navigation.js';
+import { initCounters } from './counters.js';
 
 const ready = (fn) => {
   if (document.readyState === 'loading') {
@@ -16,4 +17,5 @@ ready(() => {
 
   initBurger();
   initScrollTop();
+  initCounters();
 });

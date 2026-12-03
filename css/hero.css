@@ -342,8 +342,7 @@
   }
 
   .hero__title {
-    font-size: clamp(2.75rem, 5.5vw, 5rem);
-    /* 80px на 1440, непрерывно с десктопом */
+    font-size: clamp(2.75rem, 5.5vw, 5rem); /* 80px на 1440, непрерывно с десктопом */
   }
 
   .hero__actions {
@@ -440,7 +439,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
-    gap: clamp(2rem, 0rem + 4.7vw, 3rem);
+    gap: 2rem;
   }
 
   /* Декоративный фон секции (на мобильном его роль играет .hero__media) */
@@ -471,8 +470,7 @@
     z-index: auto;
     overflow: hidden;
     border-radius: var(--radius-card);
-    height: clamp(30rem, 59vw, 53.125rem);
-    /* 850px на 1440 */
+    height: clamp(28.4rem, 95.2vw - 32.6rem, 53.125rem); /* 454px на 1024 → 850px на 1440 */
   }
 
   .hero__media::after {
@@ -485,8 +483,8 @@
 
   .hero__badge {
     position: absolute;
-    inset-block-start: 1.5rem;
-    inset-inline-start: clamp(1.5rem, -2rem + 7vw, 3.5rem);
+    inset-block-start: 2.3rem;
+    inset-inline-start: 2.3rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -519,16 +517,18 @@
   }
 
   .hero__title {
-    margin-block-start: 2.5rem;
+    margin-block-start: 2rem;
   }
 
   .hero__subtitle {
     max-width: none;
+    margin-block-start: 2rem;
     font-size: 1rem;
   }
 
   .hero__lead {
     max-width: none;
+    margin-block-start: 2rem;
     font-size: 1rem;
   }
 
@@ -539,8 +539,7 @@
   .hero__btn {
     min-height: 3.5rem;
     min-width: 0;
-    padding-inline: clamp(1.5rem, 7.7vw - 3.4rem, 3.5rem);
-    /* 24px на 1024 → 56px на 1440 */
+    padding-inline: clamp(1.5rem, 7.7vw - 3.4rem, 3.5rem); /* 24px на 1024 → 56px на 1440 */
     font-size: 0.9375rem;
   }
 
