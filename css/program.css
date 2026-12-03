@@ -1,0 +1,289 @@
+/* =========================================================
+   Секция «04 / Пять дней фестиваля» — табы с расписанием
+   Mobile-first: база от 375px, расширение через min-width
+   ========================================================= */
+
+.program {
+  --program-gap: 2rem;              /* между блоками: 32px / 48px на десктопе */
+  --program-surface: #15355c;       /* фон неактивных табов и карточки (снято с макета) */
+  --program-placeholder: #737373;   /* временный фон под фото */
+  --program-panel-radius: 1.25rem;  /* 20px mobile → 24px desktop */
+
+  padding-block: clamp(3.5rem, 2.79rem + 3vw, 5.5rem); /* 56px → 88px на 1440 */
+}
+
+/* ---------- Шапка ---------- */
+.program__header {
+  margin-block-end: var(--program-gap);
+}
+
+.program__label {
+  margin-block-end: var(--program-gap);
+}
+
+.program__title {
+  font-size: clamp(2.625rem, 2.23rem + 1.69vw, 3.75rem); /* 42px на 375 → 60px на 1440 */
+  line-height: 1.15;
+  text-wrap: wrap; /* перенос задан <br> */
+}
+
+.program__meta {
+  margin-block-start: 0.25rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  line-height: 1.8;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.program__meta-date {
+  color: var(--text-muted-light);
+}
+
+/* ---------- Табы ---------- */
+.program__tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.program__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  line-height: 1.1;
+  color: var(--text-light);
+  background-color: var(--program-surface);
+  border-radius: 0.875rem;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.program__tab[aria-selected="true"] {
+  color: var(--color-navy);
+  background-color: var(--color-gold);
+}
+
+/* На мобильном видны только числа; «марта» и подпись остаются для скринридеров */
+.program__tab-month,
+.program__tab-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.program__tab-caption {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+/* ---------- Карточка дня ---------- */
+.program__panel {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--program-surface);
+  border-radius: var(--program-panel-radius);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+
+.program__panel--changing {
+  opacity: 0;
+  transform: translateY(0.5rem);
+}
+
+.program__kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.program__panel-title {
+  margin-block-start: 1rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 1.8rem + 0.75vw, 2.5rem); /* 32px → 40px */
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-light);
+  text-wrap: wrap;
+}
+
+.program__media {
+  aspect-ratio: 16 / 10;
+  margin-block-start: 1rem;
+  overflow: hidden;
+  background-color: var(--program-placeholder);
+  border-radius: 1rem;
+}
+
+.program__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Расписание ---------- */
+.program__list {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.program__item {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: center; /* номер по центру относительно многострочного текста */
+}
+
+.program__item-num {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-gold);
+}
+
+.program__item-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
+/* ---------- Примечание ---------- */
+.program__note {
+  margin-block-start: var(--program-gap);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-muted-light);
+}
+
+/* Hover — только для устройств с мышью */
+@media (hover: hover) {
+  .program__tab:not([aria-selected="true"]):hover {
+    background-color: color-mix(in srgb, var(--program-surface) 84%, #fff);
+  }
+}
+
+/* =========================================================
+   ≥ 768px — планшет: широкие табы с датой и подписью
+   ========================================================= */
+@media (min-width: 768px) {
+  .program__tabs {
+    gap: 1rem;
+  }
+
+  .program__tab {
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 0;
+    padding: 1rem clamp(0.75rem, 0.3rem + 1.7vw, 1.5rem);
+    font-size: clamp(1.125rem, 0.7rem + 1.3vw, 1.5rem); /* до 24px */
+    text-align: left;
+    border-radius: 1rem;
+  }
+
+  .program__tab-month,
+  .program__tab-caption {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .program__tab-caption {
+    opacity: 0.8;
+  }
+
+  .program__meta {
+    font-size: 0.75rem;
+  }
+
+  .program__panel {
+    padding: 2rem;
+  }
+
+  .program__note {
+    font-size: 0.875rem;
+  }
+}
+
+/* =========================================================
+   ≥ 1024px — десктоп
+   ========================================================= */
+@media (min-width: 1024px) {
+  .program {
+    --program-gap: 3rem;
+    --program-panel-radius: 1.5rem;
+  }
+
+  /* Шапка: заголовок слева, мета справа по центру заголовка */
+  .program__header {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .program__label {
+    grid-column: 1 / -1;
+  }
+
+  .program__meta {
+    margin-block-start: 0;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    line-height: 1.45;
+  }
+
+  .program__meta-date {
+    color: inherit;
+  }
+
+  /* Карточка: две колонки 3 : 5 */
+  .program__panel {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+    column-gap: 4rem;
+    align-items: start;
+    padding: 2.5rem;
+    min-height: min(37.2vw, 33.5rem); /* 536px на 1440 — карточка не «прыгает» при смене дня */
+  }
+
+  .program__panel-title {
+    margin-block-start: 1.5rem;
+  }
+
+  .program__media {
+    aspect-ratio: 46 / 25;
+    margin-block-start: 1.5rem;
+  }
+
+  .program__note {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .program__panel,
+  .program__tab {
+    transition: none;
+  }
+}

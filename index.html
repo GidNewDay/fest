@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/about.css">
   <link rel="stylesheet" href="css/directions.css">
   <link rel="stylesheet" href="css/experience.css">
+  <link rel="stylesheet" href="css/program.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -227,6 +228,78 @@
             <p class="experience-item__text">Бери опыт у лучших: техника, тактика и реальные секреты большого спорта.</p>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section section--dark program" id="program" aria-labelledby="program-title">
+      <div class="program__inner container">
+        <div class="program__header">
+          <p class="section-label section-label--gold program__label"><span class="section-label__num">04</span> / Пять дней фестиваля</p>
+          <h2 class="section__title program__title" id="program-title">Каждый день —<br>новое открытие</h2>
+          <p class="program__meta"><span class="program__meta-date">5–9 марта 2027</span><br><span class="program__meta-city">Рязань</span></p>
+        </div>
+
+        <div class="program__tabs" role="tablist" aria-label="Дни фестиваля">
+          <button class="program__tab" type="button" role="tab" id="program-tab-0"
+                  aria-selected="true" aria-controls="program-panel" tabindex="-1">
+            <span class="program__tab-title"><span class="program__tab-num">05</span><span class="program__tab-month"> марта</span></span>
+            <span class="program__tab-caption">Знакомство</span>
+          </button>
+          <button class="program__tab" type="button" role="tab" id="program-tab-1"
+                  aria-selected="false" aria-controls="program-panel" tabindex="0">
+            <span class="program__tab-title"><span class="program__tab-num">06</span><span class="program__tab-month"> марта</span></span>
+            <span class="program__tab-caption">Вдохновение</span>
+          </button>
+          <button class="program__tab" type="button" role="tab" id="program-tab-2"
+                  aria-selected="false" aria-controls="program-panel" tabindex="-1">
+            <span class="program__tab-title"><span class="program__tab-num">07</span><span class="program__tab-month"> марта</span></span>
+            <span class="program__tab-caption">Мастерство</span>
+          </button>
+          <button class="program__tab" type="button" role="tab" id="program-tab-3"
+                  aria-selected="false" aria-controls="program-panel" tabindex="-1">
+            <span class="program__tab-title"><span class="program__tab-num">08</span><span class="program__tab-month"> марта</span></span>
+            <span class="program__tab-caption">Праздник</span>
+          </button>
+          <button class="program__tab" type="button" role="tab" id="program-tab-4"
+                  aria-selected="false" aria-controls="program-panel" tabindex="-1">
+            <span class="program__tab-title"><span class="program__tab-num">09</span><span class="program__tab-month"> марта</span></span>
+            <span class="program__tab-caption">До встречи!</span>
+          </button>
+        </div>
+
+        <div class="program__panel" id="program-panel" role="tabpanel" aria-labelledby="program-tab-1" tabindex="0">
+          <div class="program__panel-info">
+            <p class="program__kicker">Основная программа · 6 марта</p>
+            <h3 class="program__panel-title">День вдохновения</h3>
+            <div class="program__media">
+              <img class="program__img" src="images/day-05.jpg" width="840" height="456" alt="" loading="lazy">
+            </div>
+          </div>
+          <ol class="program__list" role="list">
+            <li class="program__item">
+              <span class="program__item-num" aria-hidden="true">01</span>
+              <span class="program__item-text">Утренняя зарядка с олимпийскими чемпионами</span>
+            </li>
+            <li class="program__item">
+              <span class="program__item-num" aria-hidden="true">02</span>
+              <span class="program__item-text">Встречи и мастер-классы с известными деятелями искусства и культуры нашей страны</span>
+            </li>
+            <li class="program__item">
+              <span class="program__item-num" aria-hidden="true">03</span>
+              <span class="program__item-text">Лекции от заслуженных тренеров и мастеров спорта международного класса</span>
+            </li>
+            <li class="program__item">
+              <span class="program__item-num" aria-hidden="true">04</span>
+              <span class="program__item-text">Спортивные тренировки с олимпийскими чемпионами</span>
+            </li>
+            <li class="program__item">
+              <span class="program__item-num" aria-hidden="true">05</span>
+              <span class="program__item-text">Вечерняя развлекательная программа</span>
+            </li>
+          </ol>
+        </div>
+
+        <p class="program__note">Программа предусматривает встречи с разными приглашёнными наставниками. Состав гостей уточняется.</p>
       </div>
     </section>
   </main>
