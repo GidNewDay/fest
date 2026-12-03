@@ -208,3 +208,9 @@ body {
 .section--dark .section-label {
   color: var(--text-muted-light);
 }
+
+/* Золотой надзаголовок (на тёмном и светлом фоне) */
+.section-label--gold,
+.section--dark .section-label--gold {
+  color: var(--color-gold);
+}

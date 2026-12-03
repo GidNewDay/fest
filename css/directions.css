@@ -1,0 +1,159 @@
+/* =========================================================
+   Секция «02 / Найди свою стихию» — четыре направления
+   Mobile-first: база от 375px, расширение через min-width
+   ========================================================= */
+
+.directions {
+  --directions-gap: 2rem;            /* шапка → сетка: 32px / 48px на десктопе */
+  --directions-placeholder: #737373; /* временный фон под фото */
+  --direction-radius: 1.25rem;       /* 20px mobile → 24px desktop */
+
+  padding-block: clamp(3.5rem, 2.79rem + 3vw, 5.5rem); /* 56px → 88px на 1440 */
+}
+
+/* ---------- Шапка ---------- */
+.directions__header {
+  display: grid;
+  margin-block-end: var(--directions-gap);
+}
+
+.directions__label {
+  margin-block-end: 1.5rem;
+}
+
+.directions__title {
+  font-size: clamp(2.625rem, 2.23rem + 1.69vw, 3.75rem); /* 42px на 375 → 60px на 1440 */
+  line-height: 1.15;
+  text-wrap: wrap; /* перенос задан <br>, balance из reset не нужен */
+}
+
+.directions__subtitle {
+  margin-block-start: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-muted-light);
+}
+
+/* ---------- Сетка карточек ---------- */
+.directions__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+}
+
+/* ---------- Карточка ---------- */
+.direction-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.direction-card__media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--directions-placeholder);
+  border-radius: var(--direction-radius) var(--direction-radius) 0 0; /* скруглены только верхние углы */
+}
+
+.direction-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.direction-card__caption {
+  padding: 1rem 1rem 1rem;
+}
+
+.direction-card__label {
+  font-size: 0.5625rem;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.direction-card__num {
+  color: inherit;
+}
+
+.direction-card__title {
+  margin-block-start: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem); /* 22px → 30px */
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text-light);
+  text-wrap: wrap;
+  transition: color var(--transition);
+}
+
+/* =========================================================
+   ≥ 768px — планшет
+   ========================================================= */
+@media (min-width: 768px) {
+  .directions__subtitle {
+    font-size: 1rem;
+  }
+
+  .direction-card__label {
+    font-size: 0.625rem;
+  }
+}
+
+/* =========================================================
+   ≥ 1024px — десктоп
+   ========================================================= */
+@media (min-width: 1024px) {
+  .directions {
+    --directions-gap: 3rem;
+    --direction-radius: 1.5rem;
+  }
+
+  /* Шапка: заголовок слева, подзаголовок справа на уровне первой строки */
+  .directions__header {
+    grid-template-columns: minmax(0, 1.63fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .directions__label {
+    grid-column: 1 / -1;
+  }
+
+  .directions__subtitle {
+    /* margin-top 0.5rem выравнивает блок по первой строке заголовка */
+    font-size: 1rem;
+  }
+
+  .directions__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .direction-card__caption {
+    padding: 1.5rem 1.5rem 1.5rem;
+  }
+
+  .direction-card__title {
+    margin-block-start: 0.875rem;
+  }
+}
+
+/* Hover — только там, где он есть (мышь) */
+@media (hover: hover) and (min-width: 1024px) {
+  .direction-card:hover .direction-card__img {
+    transform: scale(1.06);
+  }
+
+  .direction-card:hover .direction-card__title {
+    color: var(--color-gold);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .direction-card__img,
+  .direction-card__title {
+    transition: none;
+  }
+}
