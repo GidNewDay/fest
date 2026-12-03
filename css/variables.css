@@ -1,0 +1,62 @@
+/* Дизайн-токены. Значения HEX — заглушки, заменить пипеткой из Figma. */
+:root {
+  /* ---------- Палитра ---------- */
+  --color-navy:        #0f2347;  /* primary dark (rgb 15 35 71) */
+  --color-navy-600:    #162d63;  /* поверхности на тёмном фоне */
+  --color-navy-400:    #2c4380;  /* границы на тёмном */
+  --color-cream:       #f5efe3;  /* primary light */
+  --color-cream-200:   #fbf8f1;  /* карточки на кремовом */
+  --color-cream-600:   #e6dcc7;  /* границы на светлом */
+  --color-gold:        #c8a552;  /* accent */
+  --color-gold-600:    #b18f3f;  /* hover */
+  --color-gold-300:    #e0c27f;
+
+  /* ---------- Цвета текста ---------- */
+  --text-light:        #f5efe3;               /* на тёмном фоне */
+  --text-dark:         var(--color-navy);     /* на светлом фоне */
+  --text-muted-dark:   color-mix(in srgb, var(--color-navy) 65%, transparent); /* приглушённый на светлом */
+  --text-muted-light:  rgb(245 239 227 / 0.65); /* приглушённый на тёмном */
+
+  /* ---------- Шрифты ---------- */
+  --font-heading: "Forum", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body:    "Manrope", "Helvetica Neue", Arial, system-ui, sans-serif;
+
+  /* ---------- Адаптивная типографика (mobile 375 → desktop 1440) ---------- */
+  --fs-h1:   clamp(2.25rem, 1.35rem + 3.9vw, 4.5rem);
+  --fs-h2:   clamp(1.75rem, 1.1rem + 2.8vw, 3.25rem);
+  --fs-h3:   clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  --fs-lead: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+  --fs-body: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+  --fs-small: 0.875rem;
+
+  --lh-heading: 1.12;
+  --lh-body: 1.55;
+
+  /* ---------- Скругления ---------- */
+  --radius-sm:   0.5rem;
+  --radius-card: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
+  --radius-btn:  999px;      /* пилюля */
+  --radius-pill: 999px;
+
+  /* ---------- Раскладка ---------- */
+  --container-max: 1440px; /* ширина фрейма Figma, включая боковые поля */
+  --container-pad: clamp(1.5rem, 0.27rem + 5.26vw, 5rem); /* 24px на 375 → 80px на 1440 */
+
+  /* ---------- Отступы ---------- */
+  --space-2xs: 0.25rem;
+  --space-xs:  0.5rem;
+  --space-sm:  0.75rem;
+  --space-md:  1rem;
+  --space-lg:  clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+  --space-xl:  clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  --space-2xl: clamp(3rem, 2rem + 4vw, 6rem);
+
+  --section-py:      clamp(3.5rem, 2rem + 6vw, 7.5rem); /* вертикальный отступ секции */
+  --section-gap:     var(--space-xl);                   /* между заголовком и контентом */
+  --grid-gap:        clamp(1rem, 0.6rem + 1.6vw, 2rem);
+
+  /* ---------- Прочее ---------- */
+  --header-height: 4.5rem;
+  --transition: 0.25s ease;
+  --focus-ring: 2px solid var(--color-gold);
+}
