@@ -1,0 +1,297 @@
+/* =========================================================
+   Светлые блоки: «Город с историей» (.city)
+   и «05 / Всё для твоего старта» (.conditions)
+   Mobile-first: база от 375px, расширение через min-width
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. CITY
+   --------------------------------------------------------- */
+.city {
+  --city-radius: 1.25rem;      /* 20px mobile → 24px desktop */
+  --city-placeholder: #737373; /* временный фон под фото */
+
+  padding-block: clamp(3.5rem, 2.79rem + 3vw, 5.5rem); /* 56px → 88px на 1440 */
+}
+
+.city__inner {
+  display: grid;
+  gap: 2rem;
+}
+
+.city__media {
+  aspect-ratio: 16 / 11; /* по макету: 1264×869 на десктопе, 342×235 на мобильном */
+  overflow: hidden;
+  background-color: var(--city-placeholder);
+  border-radius: var(--city-radius);
+}
+
+.city__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.city__content {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.city__title {
+  font-size: clamp(2.625rem, 2.27rem + 1.5vw, 3.625rem); /* 42px на 375px → 58px на 1440px */
+  line-height: 1.2;
+  text-wrap: wrap; /* перенос задан <br> */
+}
+
+.city__text {
+  max-width: 32rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-muted-dark);
+}
+
+/* ---------------------------------------------------------
+   2. CONDITIONS
+   --------------------------------------------------------- */
+.conditions {
+  --conditions-gap: 2rem;             /* шапка → контент: 32px / 48px на десктопе */
+  --conditions-card-bg: #15355c;      /* цвет карточки по макету */
+  --conditions-card-muted: #adbfd5;   /* приглушённый текст на карточке */
+  --conditions-placeholder: #737373;  /* временный фон под фото */
+  --conditions-radius: 1.25rem;       /* 20px mobile → 24px desktop */
+
+  /* сверху отступа нет: секция идёт сразу за .city на том же фоне */
+  padding-block: 0 clamp(3.5rem, 2.79rem + 3vw, 5.5rem);
+}
+
+/* ---------- Шапка ---------- */
+.conditions__header {
+  margin-block-end: var(--conditions-gap);
+}
+
+.conditions__label {
+  margin-block-end: var(--conditions-gap);
+}
+
+.conditions__title {
+  font-size: clamp(2.625rem, 2.23rem + 1.69vw, 3.75rem); /* 42px на 375 → 60px на 1440 */
+  line-height: 1.15;
+}
+
+/* ---------- Верхний ярус: карточка + список ---------- */
+.conditions__main {
+  display: grid;
+  gap: 2.5rem;
+  margin-block-end: 1.5rem;
+}
+
+/* Карточка «Участие в фестивале» */
+.conditions-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  color: var(--text-light);
+  background-color: var(--conditions-card-bg);
+  border-radius: var(--conditions-radius);
+}
+
+.conditions-card__kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.conditions-card__sub {
+  margin-block-start: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--conditions-card-muted);
+}
+
+.conditions-card__date {
+  margin-block-start: 3rem;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.conditions-card__btn {
+  width: 100%;
+  min-height: 3.5rem;
+  margin-block-start: 1.5rem;
+}
+
+.conditions-card__footer {
+  margin-block-start: 1.5rem;
+}
+
+.conditions-card__limit {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-gold);
+}
+
+.conditions-card__note {
+  margin-block-start: 1.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--conditions-card-muted);
+}
+
+/* Список преимуществ */
+.conditions__perks-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 1.58rem + 0.75vw, 2.25rem); /* 28px → 36px */
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-muted-dark);
+}
+
+.conditions__list {
+  display: grid;
+  gap: 1.5rem;
+  margin-block-start: 1.5rem;
+}
+
+.conditions__perk {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: center;
+}
+
+.conditions__check {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-gold);
+}
+
+.conditions__perk-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-muted-dark);
+}
+
+/* ---------- Нижний CTA-блок ---------- */
+.conditions__cta {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.conditions__cta-media {
+  aspect-ratio: 16 / 9; /* по макету: 342×190 на мобильном, 632×360 на десктопе */
+  overflow: hidden;
+  background-color: var(--conditions-placeholder);
+  border-radius: var(--conditions-radius);
+}
+
+.conditions__cta-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.conditions__cta-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.conditions__cta-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.625rem, 1.4rem + 0.94vw, 2.25rem); /* 26px на 375 → 36px на 1440 */
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text-dark);
+  text-wrap: wrap; /* перенос задан <br> */
+}
+
+.conditions__cta-text {
+  margin-block-start: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-muted-dark);
+}
+
+.conditions__cta-btn {
+  min-height: 3.5rem;
+  margin-block-start: 1rem;
+}
+
+/* =========================================================
+   ≥ 768px — планшет
+   ========================================================= */
+@media (min-width: 768px) {
+  .conditions__cta-btn {
+    align-self: flex-start;
+    padding-inline: 4.5rem;
+  }
+}
+
+/* =========================================================
+   ≥ 1024px — десктоп
+   ========================================================= */
+@media (min-width: 1024px) {
+  .city {
+    --city-radius: 1.5rem;
+  }
+
+  .city__inner {
+    gap: 3rem;
+  }
+
+  .city__content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    align-items: start;
+  }
+
+  .city__text {
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .conditions {
+    --conditions-gap: 3rem;
+    --conditions-radius: 1.5rem;
+  }
+
+  /* Карточка слева (≈406px на 1440), список справа */
+  .conditions__main {
+    grid-template-columns: minmax(0, clamp(21rem, 28.2vw, 25.375rem)) minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 5.55vw, 5rem);
+    align-items: start;
+    margin-block-end: 3rem;
+  }
+
+  .conditions-card {
+    padding: 2.5rem;
+  }
+
+  /* Тот же порядок: заголовок выровнен по верху карточки */
+  .conditions__perks-title {
+    line-height: 1.2;
+  }
+
+  /* CTA: фото слева, текст справа по центру */
+  .conditions__cta {
+    grid-template-columns: minmax(0, 1.11fr) minmax(0, 1fr);
+    column-gap: 4rem;
+    align-items: center;
+  }
+
+  .conditions__cta-text {
+    margin-block-start: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .conditions__cta-btn {
+    margin-block-start: 1.5rem;
+  }
+}

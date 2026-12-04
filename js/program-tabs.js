@@ -7,7 +7,7 @@ const DAYS = [
   {
     kicker: 'Заезд · 5 марта',
     title: 'День знакомства',
-    image: 'images/day-05.jpg',
+    image: 'images/poolside-victory.jpg',
     items: [
       'Заезд и размещение участников, ужин',
       'Знакомство команд и начало фестивального путешествия',
