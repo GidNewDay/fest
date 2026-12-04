@@ -118,14 +118,14 @@
 }
 
 .nav__item {
-  border-block-end: 1px solid var(--color-navy-400);
+  background-color: var(--color-navy);
 }
 
 .nav__link {
   display: block;
   padding-block: var(--space-md);
-  font-family: var(--font-heading);
-  font-size: 1.75rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
   line-height: 1.2;
   transition: color var(--transition);
 }
@@ -342,7 +342,8 @@
   }
 
   .hero__title {
-    font-size: clamp(2.75rem, 5.5vw, 5rem); /* 80px на 1440, непрерывно с десктопом */
+    font-size: clamp(2.75rem, 5.5vw, 5rem);
+    /* 80px на 1440, непрерывно с десктопом */
   }
 
   .hero__actions {
@@ -470,7 +471,8 @@
     z-index: auto;
     overflow: hidden;
     border-radius: var(--radius-card);
-    height: clamp(28.4rem, 95.2vw - 32.6rem, 53.125rem); /* 454px на 1024 → 850px на 1440 */
+    height: clamp(28.4rem, 95.2vw - 32.6rem, 53.125rem);
+    /* 454px на 1024 → 850px на 1440 */
   }
 
   .hero__media::after {
@@ -539,7 +541,8 @@
   .hero__btn {
     min-height: 3.5rem;
     min-width: 0;
-    padding-inline: clamp(1.5rem, 7.7vw - 3.4rem, 3.5rem); /* 24px на 1024 → 56px на 1440 */
+    padding-inline: clamp(1.5rem, 7.7vw - 3.4rem, 3.5rem);
+    /* 24px на 1024 → 56px на 1440 */
     font-size: 0.9375rem;
   }
 
