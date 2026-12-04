@@ -4,6 +4,7 @@
 import { initBurger, initScrollTop } from "./navigation.js";
 import { initCounters } from "./counters.js";
 import { initProgramTabs } from "./program-tabs.js";
+import { initFaq } from "./faq.js"
 
 const ready = (fn) => {
   if (document.readyState === "loading") {
@@ -20,4 +21,5 @@ ready(() => {
   initScrollTop();
   initCounters();
   initProgramTabs();
+  initFaq();
 });

@@ -1,0 +1,167 @@
+/* =========================================================
+   Секция «06 / Полезно знать» — аккордеон FAQ
+   Mobile-first: база от 375px, расширение через min-width
+   ========================================================= */
+
+.faq {
+  --faq-gap: 2rem;              /* шапка → контент: 32px / 48px на десктопе */
+  --faq-radius: 1.25rem;        /* 20px mobile → 24px desktop */
+  --faq-placeholder: #737373;   /* временный фон под фото */
+  --faq-line: var(--color-cream-600);
+
+  /* сверху отступа нет: секция идёт сразу за .conditions на том же фоне */
+  padding-block: 0 clamp(3.5rem, 2.79rem + 3vw, 5.5rem);
+}
+
+/* ---------- Шапка ---------- */
+.faq__header {
+  margin-block-end: var(--faq-gap);
+}
+
+.faq__label {
+  margin-block-end: var(--faq-gap);
+}
+
+.faq__title {
+  font-size: clamp(2.625rem, 2.27rem + 1.5vw, 3.625rem); /* 42px на 375 → 58px на 1440 */
+  line-height: 1.1;
+  text-wrap: wrap; /* перенос на мобильном задан <br> */
+}
+
+/* ---------- Раскладка ---------- */
+.faq__layout {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.faq__media {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--faq-placeholder);
+  border-radius: var(--faq-radius);
+}
+
+.faq__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Список вопросов ---------- */
+.faq__list {
+  display: grid;
+  gap: 2rem;
+  padding-block-end: 1.5rem;
+}
+
+.faq-item {
+  border-block-end: 1px solid var(--faq-line);
+}
+
+.faq-item__heading {
+  font-size: inherit;
+}
+
+.faq-item__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding-block: 1rem;
+  text-align: left;
+  color: var(--text-dark);
+}
+
+.faq-item__question {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.faq-item__icon {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-gold);
+  transition: transform var(--transition);
+}
+
+.faq-item__trigger[aria-expanded="true"] .faq-item__icon {
+  transform: rotate(45deg);
+}
+
+/* Плавное раскрытие: grid-template-rows 0fr → 1fr */
+.faq-item__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden; /* закрытый ответ не попадает в табуляцию и скринридеры */
+  transition:
+    grid-template-rows 0.35s ease,
+    visibility 0s linear 0.35s;
+}
+
+.faq-item__panel--open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.faq-item__content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq-item__text {
+  max-width: 38rem;
+  padding-block-end: 1.5rem;
+  padding-inline-end: 2rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-muted-dark);
+}
+
+/* =========================================================
+   ≥ 768px — планшет
+   ========================================================= */
+@media (min-width: 768px) {
+  .faq__br {
+    display: none; /* заголовок в одну строку */
+  }
+
+  .faq__media {
+    aspect-ratio: 16 / 10; /* вертикальное фото на всю ширину было бы слишком высоким */
+  }
+}
+
+/* =========================================================
+   ≥ 1024px — десктоп: фото слева, аккордеон справа
+   ========================================================= */
+@media (min-width: 1024px) {
+  .faq {
+    --faq-gap: 3rem;
+    --faq-radius: 1.5rem;
+  }
+
+  .faq__layout {
+    grid-template-columns: clamp(16rem, 22.9vw, 20.625rem) minmax(0, 1fr); /* 330px на 1440 */
+    column-gap: 4rem;
+    align-items: start;
+  }
+
+  .faq__media {
+    aspect-ratio: 330 / 460;
+  }
+
+  .faq__list {
+    padding-block-end: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item__panel,
+  .faq-item__icon {
+    transition: none;
+  }
+}

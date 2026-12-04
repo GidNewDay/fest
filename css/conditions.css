@@ -62,7 +62,7 @@
   --conditions-radius: 1.25rem;       /* 20px mobile → 24px desktop */
 
   /* сверху отступа нет: секция идёт сразу за .city на том же фоне */
-  padding-block: 0 clamp(3.5rem, 2.79rem + 3vw, 5.5rem);
+  padding-block: clamp(3.5rem, 2.79rem + 3vw, 5.5rem);
 }
 
 /* ---------- Шапка ---------- */
