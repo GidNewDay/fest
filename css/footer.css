@@ -1,0 +1,259 @@
+/* =========================================================
+   Финальные блоки: .cta-banner, .contacts, .footer
+   Mobile-first: база от 375px, расширение через min-width
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. CTA-БАННЕР «07 / Стань частью фестиваля»
+   --------------------------------------------------------- */
+.cta-banner {
+  --cta-muted: #adbfd5; /* подзаголовок на фото (снято с макета) */
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 2.79rem + 3vw, 5.5rem); /* 56px → 88px на 1440 */
+}
+
+.cta-banner__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.cta-banner__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 40%;
+}
+
+/* Мобильный: плотное равномерное затемнение */
+.cta-banner__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--color-navy) 80%, transparent);
+}
+
+.cta-banner__content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.cta-banner__title {
+  margin-block-start: 2rem;
+  font-size: clamp(2.875rem, 2.13rem + 3.19vw, 5rem); /* 46px на 375 → 80px на 1440 */
+  line-height: 1.15;
+  text-wrap: wrap; /* перенос задан <br> */
+}
+
+.cta-banner__text {
+  margin-block-start: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--cta-muted);
+}
+
+.cta-banner__btn {
+  min-height: 3.5rem;
+  margin-block-start: 2rem;
+}
+
+/* ---------------------------------------------------------
+   2. CONTACTS «Мы на связи»
+   --------------------------------------------------------- */
+.contacts {
+  --contacts-gap: 2rem; /* шапка → сетка: 32px / 48px на десктопе */
+
+  padding-block: clamp(3.5rem, 2.79rem + 3vw, 5.5rem);
+}
+
+.contacts__header {
+  margin-block-end: var(--contacts-gap);
+}
+
+.contacts__label {
+  margin-block-end: var(--contacts-gap);
+}
+
+.contacts__title {
+  font-size: clamp(2.625rem, 2.27rem + 1.5vw, 3.625rem); /* 42px на 375 → 58px на 1440 */
+  line-height: 1.05;
+  text-wrap: wrap; /* перенос задан <br> */
+}
+
+.contacts__grid {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contact-card__name {
+  font-family: var(--font-heading);
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-dark);
+}
+
+.contact-card__role {
+  margin-block-start: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--text-muted-dark);
+}
+
+.contact-card__link {
+  transition: color var(--transition);
+}
+
+.contact-card__link--phone {
+  margin-block-start: 1rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--text-dark);
+}
+
+.contact-card__link--mail {
+  margin-block-start: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--text-muted-dark);
+}
+
+.contact-card__link:hover {
+  color: var(--color-gold-600);
+}
+
+/* ---------------------------------------------------------
+   3. FOOTER
+   --------------------------------------------------------- */
+.footer {
+  background-color: var(--color-navy);
+  color: var(--text-light);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-block: 2rem;
+}
+
+.footer__brand,
+.footer__date {
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.footer__date {
+  color: var(--color-gold);
+}
+
+.footer__link {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-light);
+  text-underline-offset: 0.25em;
+  transition: color var(--transition);
+}
+
+.footer__link:hover {
+  color: var(--color-gold);
+  text-decoration: underline;
+}
+
+/* =========================================================
+   ≥ 768px — планшет
+   ========================================================= */
+@media (min-width: 768px) {
+  .cta-banner__text {
+    font-size: 1.125rem;
+  }
+
+  .cta-banner__btn {
+    align-self: flex-start;
+    padding-inline: 4.5rem; /* кнопка ≈ 280px по макету */
+  }
+
+  .contacts__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .footer__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 1.75rem;
+  }
+
+  .footer__brand {
+    font-size: 0.75rem;
+  }
+
+  .footer__date {
+    font-size: 0.6875rem;
+  }
+}
+
+/* =========================================================
+   ≥ 1024px — десктоп
+   ========================================================= */
+@media (min-width: 1024px) {
+  /* Затемнение: слева плотное, к правому краю фото проступает */
+  .cta-banner__bg::after {
+    background-color: transparent;
+    background-image: linear-gradient(90deg,
+        color-mix(in srgb, var(--color-navy) 95%, transparent) 0%,
+        color-mix(in srgb, var(--color-navy) 88%, transparent) 45%,
+        color-mix(in srgb, var(--color-navy) 55%, transparent) 70%,
+        color-mix(in srgb, var(--color-navy) 30%, transparent) 100%);
+  }
+
+  .cta-banner__img {
+    object-position: 50% 40%;
+  }
+
+  .cta-banner__title {
+    margin-block-start: 3rem;
+  }
+
+  .cta-banner__text {
+    margin-block-start: 2.5rem;
+    font-size: 1.25rem;
+    line-height: 1.6;
+  }
+
+  .cta-banner__btn {
+    margin-block-start: 2.75rem;
+  }
+
+  .contacts {
+    --contacts-gap: 3rem;
+  }
+
+  /* По макету левые края колонок на x=88 и x=688: колонки по 600px без зазора */
+  .contacts__grid {
+    max-width: 75rem;
+    column-gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-card__link,
+  .footer__link {
+    transition: none;
+  }
+}

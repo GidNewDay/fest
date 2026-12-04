@@ -4,7 +4,7 @@
  * Раскрытие анимируется в CSS (grid-template-rows 0fr → 1fr).
  */
 
-const SINGLE_OPEN = true; // true — открыт только один ответ; false — можно открыть несколько
+const SINGLE_OPEN = false; // false — ответы открываются независимо; true — при открытии одного остальные закрываются
 
 export function initFaq() {
   const triggers = [...document.querySelectorAll('.faq-item__trigger')];
