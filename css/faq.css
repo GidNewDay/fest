@@ -23,7 +23,7 @@
 }
 
 .faq__title {
-  font-size: clamp(2.625rem, 2.27rem + 1.5vw, 3.625rem); /* 42px на 375 → 58px на 1440 */
+  font-size: clamp(2.625rem, 2.23rem + 1.69vw, 3.75rem);
   line-height: 1.1;
   text-wrap: wrap; /* перенос на мобильном задан <br> */
 }
